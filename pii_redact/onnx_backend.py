@@ -23,7 +23,9 @@ class OnnxNlp:
         self.np = np
         self.tok = Tokenizer.from_file(tok)
         self.tok.no_padding()
-        self.tokenizer = _Counter(self.tok)
+        counter = Tokenizer.from_file(tok)
+        counter.no_padding()
+        self.tokenizer = _Counter(counter)
         self.tok.enable_truncation(512)
         self.model = SimpleNamespace(config=SimpleNamespace(max_position_embeddings=512))
         self.labels = {int(k): v for k, v in json.load(open(cfg))["id2label"].items()}
