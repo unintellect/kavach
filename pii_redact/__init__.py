@@ -52,6 +52,7 @@ def redact(text, entities, config=None):
     kept = []
     for e in ents:
         if kept and e["start"] < kept[-1]["end"]:
+            kept[-1]["end"] = max(kept[-1]["end"],e["end"])
             continue
         kept.append(e)
     counters, seen, mapping, out_ents = {}, {}, {}, []
